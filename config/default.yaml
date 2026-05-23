@@ -1,0 +1,82 @@
+# DocForge Configuration
+# Default settings for documentation generation
+
+languages:
+  python:
+    extensions: [".py"]
+    parser: "ast"
+    features: ["functions", "classes", "imports", "docstrings", "decorators"]
+  javascript:
+    extensions: [".js", ".jsx"]
+    parser: "regex"
+    features: ["functions", "classes", "imports", "arrow_functions"]
+  typescript:
+    extensions: [".ts", ".tsx"]
+    parser: "regex"
+    features: ["functions", "classes", "imports", "interfaces", "types"]
+  go:
+    extensions: [".go"]
+    parser: "regex"
+    features: ["functions", "structs", "interfaces", "packages"]
+  rust:
+    extensions: [".rs"]
+    parser: "regex"
+    features: ["functions", "structs", "traits", "impls", "modules"]
+  solidity:
+    extensions: [".sol"]
+    parser: "regex"
+    features: ["contracts", "functions", "events", "modifiers"]
+
+output:
+  formats:
+    - "markdown"
+    - "html"
+    - "openapi"
+  directory: "./docs"
+  files:
+    readme: "README.md"
+    api_docs: "API.md"
+    architecture: "ARCHITECTURE.md"
+    changelog: "CHANGELOG.md"
+    openapi: "openapi.json"
+
+scanner:
+  max_file_size: 500000  # bytes
+  skip_dirs:
+    - ".git"
+    - "node_modules"
+    - "__pycache__"
+    - ".venv"
+    - "venv"
+    - "dist"
+    - "build"
+    - "target"
+  skip_patterns:
+    - "*.min.js"
+    - "*.bundle.js"
+    - "*.map"
+
+ai:
+  model: "gpt-4"
+  temperature: 0.3
+  max_tokens: 4096
+  timeout: 120
+  chain_of_thought:
+    enabled: true
+    steps:
+      - "Analyze code structure and identify key components"
+      - "Map dependencies and architectural patterns"
+      - "Generate comprehensive documentation"
+
+changelog:
+  max_entries: 10
+  group_by: "date"  # date | version
+  categories:
+    feat: "✨ Features"
+    fix: "🐛 Bug Fixes"
+    docs: "📚 Documentation"
+    refactor: "♻️ Refactoring"
+    test: "🧪 Tests"
+    chore: "🔧 Maintenance"
+    perf: "⚡ Performance"
+    style: "💄 Style"
